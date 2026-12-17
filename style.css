@@ -37,7 +37,7 @@ nav a{padding:8px 11px;border-radius:10px;text-decoration:none;color:var(--muted
 nav a:hover{background:var(--ice);color:var(--navy)}
 nav a.on{background:var(--ice);color:var(--blue);font-weight:600}
 .menuBtn{display:none;font-size:22px;padding:6px 12px}
-@media(max-width:1240px){
+@media(max-width:1340px){
   .menuBtn{display:inline-flex}
   nav{display:none;position:absolute;top:70px;left:0;right:0;background:#fff;border-bottom:1px solid var(--line);padding:10px 16px 16px;flex-direction:column;box-shadow:var(--shadow)}
   nav.open{display:flex}
