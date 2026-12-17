@@ -39,3 +39,27 @@ Colours live at the top of `style.css` (`--brand`, `--blue`, `--navy`, …).
 
 - Practice clips: excerpts from VOA Learning English “Let's Learn English” (https://learningenglish.voanews.com, see https://learningenglish.voanews.com/p/6861.html).
 - Parts adapted from EnglishMap by Sharief Abdelmonem and contributors, MIT License (see LICENSE-EnglishMap.txt).
+
+## Student accounts (sign up / sign in) with Firebase
+
+The Sign up / Sign in buttons appear once Firebase is connected. Students can sign up with email or Google, and their progress follows them to any device.
+
+1. Go to https://console.firebase.google.com and click **Create a project** (name it `english-pathways`, Google Analytics can be off).
+2. **Build → Authentication → Get started**. Enable **Email/Password** and **Google**.
+3. In Authentication → **Settings → Authorized domains**, click **Add domain** and add `nohabasuni1234.github.io`.
+4. **Build → Firestore Database → Create database** (production mode, any location). Open the **Rules** tab, replace everything with the rules below, and click **Publish**:
+
+```
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /users/{uid} {
+      allow read, write: if request.auth != null && request.auth.uid == uid;
+    }
+  }
+}
+```
+
+5. Click the ⚙️ **Project settings → Your apps → </> (Web)**, give it a nickname, and **Register app**. Copy the `apiKey`, `authDomain`, `projectId` and `appId` values into `FIREBASE` at the top of `content.js`. (These values are meant to be public; the rules above keep each student's data private.)
+
+To see who has signed up: Firebase console → **Authentication → Users**. Each student's progress is in **Firestore → users**.

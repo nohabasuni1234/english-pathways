@@ -21,7 +21,7 @@ button:hover,.btn:hover{border-color:var(--brand);background:var(--ice)}
 .primary:hover{background:var(--blue);border-color:var(--blue);color:#fff}
 .ghost{background:transparent;border-color:transparent}
 button:disabled{opacity:.5;cursor:not-allowed}
-input[type=text],textarea,select{font:inherit;color:inherit;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff;width:100%}
+input[type=text],input[type=email],input[type=password],textarea,select{font:inherit;color:inherit;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff;width:100%}
 textarea{min-height:80px;resize:vertical}
 :focus-visible{outline:3px solid #93c5fd;outline-offset:2px}
 
@@ -30,14 +30,14 @@ textarea{min-height:80px;resize:vertical}
 .bar{display:flex;align-items:center;gap:16px;min-height:70px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--navy);margin-right:auto}
 .brand svg{width:40px;height:40px}
-.brand b{display:block;font-size:19px;letter-spacing:-.3px}
+.brand b{display:block;white-space:nowrap;font-size:19px;letter-spacing:-.3px}
 .brand small{display:block;color:var(--muted);font-size:12px;margin-top:-3px}
 nav{display:flex;gap:2px;flex-wrap:wrap}
 nav a{padding:8px 11px;border-radius:10px;text-decoration:none;color:var(--muted);font-weight:500;font-size:14.5px}
 nav a:hover{background:var(--ice);color:var(--navy)}
 nav a.on{background:var(--ice);color:var(--blue);font-weight:600}
 .menuBtn{display:none;font-size:22px;padding:6px 12px}
-@media(max-width:1020px){
+@media(max-width:1240px){
   .menuBtn{display:inline-flex}
   nav{display:none;position:absolute;top:70px;left:0;right:0;background:#fff;border-bottom:1px solid var(--line);padding:10px 16px 16px;flex-direction:column;box-shadow:var(--shadow)}
   nav.open{display:flex}
@@ -173,3 +173,22 @@ details.card[open] summary:after{content:"－"}
   main{padding:0}
   .cert{margin:0 auto;box-shadow:none}
 }
+
+/* accounts */
+nav{order:1}.account{order:2;display:flex;gap:6px;align-items:center;position:relative}.menuBtn{order:3}
+.account:empty{display:none}
+.account button{padding:8px 14px;font-size:14.5px}
+.acctBtn{border-radius:99px!important;padding:4px 12px 4px 4px!important}
+.avatar{width:30px;height:30px;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center;font-weight:700}
+.acctName{max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.acctMenu{position:absolute;right:0;top:48px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;box-shadow:var(--shadow);min-width:240px;z-index:30}
+.acctDlg{border:0;border-radius:22px;padding:0;width:min(420px,94vw);box-shadow:0 20px 60px rgba(11,31,58,.35)}
+.acctDlg::backdrop{background:rgba(11,31,58,.55)}
+.acctDlg form{padding:28px;display:grid;gap:12px;position:relative}
+.acctDlg h2{margin:0}.acctDlg p{margin:0}
+.acctDlg label{display:grid;gap:4px;font-weight:600;font-size:14px}
+.acctDlg .close{position:absolute;right:10px;top:10px;padding:6px 10px}
+.gBtn{width:100%}.wide{width:100%}.center{text-align:center}
+.or{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:13px}.or:before,.or:after{content:"";flex:1;height:1px;background:var(--line)}
+.err{color:#b91c1c;font-size:14px;min-height:1px}
+@media(max-width:520px){.acctName{display:none}.account .ghost{display:none}}

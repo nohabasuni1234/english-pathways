@@ -14,7 +14,7 @@
   const blank = () => ({ name: "", startZone: "", ticks: {}, milestones: {}, notes: {}, cando: {}, activity: [], kit: {} });
   let S;
   try { S = Object.assign(blank(), JSON.parse(localStorage.getItem(KEY) || "{}")); } catch (e) { S = blank(); }
-  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+  const save = () => { S.updated = Date.now(); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} if (window.EPSync) window.EPSync.push(S); };
   const today = () => { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
   function markActive() { const t = today(); if (!S.activity.includes(t)) { S.activity.push(t); save(); } }
   function streak() {
@@ -471,5 +471,12 @@
   $("#footName").textContent = SITE.name; $("#footTeacher").textContent = SITE.teacher; $("#footTag").textContent = SITE.tagline;
   document.title = SITE.name + " by " + SITE.teacher;
   if ("speechSynthesis" in window) speechSynthesis.getVoices();
+  // used by account.js to load progress from the student's account
+  window.EP = {
+    get: () => S,
+    set: data => { S = Object.assign(blank(), data); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} render(); },
+    setName: n => { if (n && !S.name) { S.name = n; save(); } },
+    toast, render
+  };
   render();
 })();

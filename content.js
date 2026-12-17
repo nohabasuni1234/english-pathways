@@ -20,6 +20,17 @@ const SITE = {
   contact: "" // optional: e.g. "Questions? Message me on WhatsApp: +20 ..." (leave "" to hide)
 };
 
+/* ---------- STUDENT ACCOUNTS (Firebase) ----------
+   Paste the config from your Firebase project here (see README).
+   While apiKey is empty, the Sign in button is hidden and progress
+   stays in each student's browser. */
+const FIREBASE = {
+  apiKey: "",
+  authDomain: "",
+  projectId: "",
+  appId: ""
+};
+
 /* ---------- TEACHER CORNER (shown on the home page) ----------
    Change these whenever you like. Set show:false to hide the box. */
 const TEACHER_CORNER = {
