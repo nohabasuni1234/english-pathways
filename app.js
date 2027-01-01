@@ -124,7 +124,7 @@
     <div class="grid g3">
       ${quick("#/shadow", "🎧", "Shadowing studio", "Play a clip, record yourself, compare.")}
       ${quick("#/sounds", "👄", "Sounds for Arabic speakers", "P/B, V/F, TH and more with listening games.")}
-      ${quick("#/prompts", "🤖", "AI prompt library", "Fill in the blanks, copy, paste into ChatGPT.")}
+      ${quick("#/prompts", "🤖", "AI prompt library", `${PROMPTS.reduce((n, g) => n + g.items.length, 0)} prompts sorted by skill and level.`)}
       ${quick("#/topics", "🎤", "Speaking topics", "Random topic + timer: 1, 2 or 3 minutes.")}
       ${quick("#/methods", "📘", "Techniques", "How to shadow, read, record and use AI.")}
       ${quick("#/toolkit", "🧰", "Free toolkit", "The best free sites, apps and channels.")}
@@ -185,7 +185,7 @@
       ["Warm up (3 min)", "Shadow 30 seconds of a clip in the Shadowing studio.", "#/shadow"],
       ["Input (8 min)", `${w[2]}. Find a short piece on “${w[0]}” and use three passes.`, "#/methods"],
       ["Vocabulary & grammar (7 min)", `Practise: ${w[1]}. Learn 5 new words about ${w[0].toLowerCase()}.`, ""],
-      ["AI coach (7 min)", `Run the “Daily Grammar Drill” prompt with [${zid}] and [${w[1]}].`, "#/prompts"],
+      ["AI coach (7 min)", `Run the “Daily Grammar Drill” prompt with [${zid}] and [${w[1]}].`, "#/prompts/grammar"],
       ["Speak (3 min)", `Topic: “${topic}”. Speak for ${zid === "B1" ? "1 minute" : zid === "B2" ? "2 minutes" : "3 minutes"} and record yourself.`, "#/topics"],
       ["Write (2 min)", "Write 2–3 sentences using today’s new words.", ""]
     ];
@@ -341,26 +341,68 @@
   }
 
   /* ----- Prompts ----- */
-  let promptTab = 0;
-  pages.prompts = () => {
-    const g = PROMPTS[promptTab];
+  const LEVELS = ["A1", "A2", "B1", "B1+", "B2", "C1"];
+  const slug = t => t.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  let promptLevel = "";
+  // "All levels", "A2 to B2", "A2+" (A2 and above) or a single level
+  function levelFits(label, level) {
+    if (!level || /^all/i.test(label)) return true;
+    const at = LEVELS.indexOf(level), [from, to] = label.split(/\s+to\s+/i).map(x => x.trim());
+    if (to) return at >= LEVELS.indexOf(from) && at <= LEVELS.indexOf(to);
+    return from.endsWith("+") ? at >= LEVELS.indexOf(LEVELS.includes(from) ? from : from.slice(0, -1)) : from === level;
+  }
+  // Boxes that tell the learner what to write, not ready examples like [B1]
+  const isHint = t => /e\.g\.|\/|\bpaste\b|\byour?\b|^word$|^grammar point$/i.test(t);
+  const promptBody = t => t.split(/(\[[^\]]+\])/).map(x => /^\[.*\]$/.test(x)
+    ? `<span class="fill" contenteditable="true" role="textbox" aria-label="Fill in: ${esc(x.slice(1, -1))}" data-orig="${esc(x.slice(1, -1))}">${esc(x.slice(1, -1))}</span>` : esc(x)).join("");
+  const promptCard = p => `<div class="card prompt" id="p-${slug(p.title)}" tabindex="-1">
+      <div class="row between phead"><h3>${esc(p.title)}</h3><span class="pill">${esc(p.level)}</span></div>
+      ${p.use ? `<p class="muted small">${esc(p.use)}</p>` : ""}
+      <div class="ptext">${promptBody(p.text)}</div>
+      ${p.after ? `<p class="after"><b>After:</b> ${esc(p.after)}</p>` : ""}
+      <div class="row between pfoot"><button class="primary small" data-copy>📋 Copy prompt</button>${p.by ? `<span class="muted small">Prompt by ${esc(p.by)}</span>` : ""}</div></div>`;
+  const promptLink = t => PROMPTS.some(g => g.items.some(p => p.title === t)) ? `<button class="linkish" data-goto="${esc(t)}">${esc(t)}</button>` : esc(t);
+  pages.prompts = tab => {
+    const all = tab === "all", cur = PROMPTS.find(g => slug(g.skill) === tab) || PROMPTS[0];
+    const fit = g => g.items.filter(p => levelFits(p.level, promptLevel));
+    const groups = (all ? PROMPTS : [cur]).filter(g => fit(g).length);
+    const tabBtn = (id, label, n, on) => `<button class="${on ? "on" : ""}" aria-pressed="${on}" data-ptab="${id}">${esc(label)} <small>${n}</small></button>`;
     return `<div class="eyebrow">Practice engine</div><h1>AI prompt library</h1>
-    <p class="muted">Fill in the blue boxes, press Copy, then paste into ChatGPT, Gemini or say it to Sesame AI. Speak your answers out loud first, then type them.</p>
-    <div class="row"><a class="btn small" href="https://chatgpt.com" target="_blank" rel="noopener">Open ChatGPT ↗</a><a class="btn small" href="https://gemini.google.com" target="_blank" rel="noopener">Open Gemini ↗</a><a class="btn small" href="https://app.sesame.com" target="_blank" rel="noopener">Open Sesame ↗</a></div>
-    <div class="tabs">${PROMPTS.map((p, i) => `<button class="${i === promptTab ? "on" : ""}" data-ptab="${i}">${esc(p.group)}</button>`).join("")}</div>
-    <div class="grid g2">${g.items.map((p, i) => `<div class="card prompt"><span class="pill">${esc(p[0])}</span>
-      <p class="ptext" data-pt="${i}">“${p[1].split(/(\[[^\]]+\])/).map(part => /^\[.*\]$/.test(part) ? `<input class="fill" value="${esc(part.slice(1, -1))}" size="${Math.max(6, part.length - 2)}" aria-label="Fill in">` : esc(part)).join("")}”</p>
-      <button class="primary small" data-copy="${i}">📋 Copy prompt</button></div>`).join("")}</div>
+    <p class="muted">Choose a skill and your level. Fill in the blue boxes, press Copy, then paste into ChatGPT, Gemini or Claude. Speak your answers out loud first, then type them.</p>
+    <div class="row"><a class="btn small" href="https://chatgpt.com" target="_blank" rel="noopener">Open ChatGPT ↗</a><a class="btn small" href="https://gemini.google.com" target="_blank" rel="noopener">Open Gemini ↗</a><a class="btn small" href="https://claude.ai" target="_blank" rel="noopener">Open Claude ↗</a><a class="btn small" href="https://app.sesame.com" target="_blank" rel="noopener">Open Sesame ↗</a></div>
+    <div class="filters"><div class="flabel">Skill</div><div class="tabs" role="group" aria-label="Skill">${PROMPTS.map(g => tabBtn(slug(g.skill), g.skill, fit(g).length, !all && g === cur)).join("")}${tabBtn("all", "All skills", PROMPTS.reduce((n, g) => n + fit(g).length, 0), all)}</div>
+    <div class="flabel">My level</div><div class="tabs lv" role="group" aria-label="My level">${["", ...LEVELS].map(l => `<button class="${l === promptLevel ? "on" : ""}" aria-pressed="${l === promptLevel}" data-plevel="${l}">${l || "Any level"}</button>`).join("")}</div></div>
+    ${groups.map(g => `${all ? `<h2 class="section">${esc(g.skill)}</h2>` : ""}<div class="grid ${fit(g).length > 1 ? "g2" : ""} pgrid">${fit(g).map(promptCard).join("")}</div>`).join("")
+      || `<div class="card"><p style="margin:0">No ${esc(cur.skill)} prompts for ${esc(promptLevel)} yet. Try <button class="linkish" data-ptab="all">all skills</button> or <button class="linkish" data-plevel="">any level</button>.</p></div>`}
+    ${!all && cur === PROMPTS[0] ? `<div class="grid g2 section pgrid"><div class="card"><h3>The 5 rules</h3><ol class="steps rules">${PROMPT_RULES.map(r => `<li><b>${esc(r[0])}</b> ${esc(r[1])}</li>`).join("")}</ol></div>
+      <div class="card"><h3>Which prompts for my level?</h3><p class="muted small">Start with two or three. Add more when they feel easy.</p>
+        ${PROMPT_LEVELS.map(l => `<div class="lvrow"><b>${esc(l.level)}</b><p><span class="muted">Start with:</span> ${l.start.map(promptLink).join(", ")}</p><p><span class="muted">Add later:</span> ${l.later.map(promptLink).join(", ")}</p></div>`).join("")}</div></div>
+      <p class="muted small">Rules, level guide and marked prompts by ${esc(PROMPT_CREDIT)}.</p>` : ""}
     <div class="section">${tipBox("After any answer, ask: “How would a native say this more naturally?” Collect the upgrade, and turn every correction into a flashcard.", "How to use your AI tutor")}</div>`;
   };
+  function openPrompts(tab) { const h = "#/prompts/" + tab; if (location.hash === h) render(); else { try { history.replaceState(null, "", h); render(); } catch (e) { location.hash = h; } } }
   function bindPrompts() {
-    $$("[data-ptab]").forEach(b => b.onclick = () => { promptTab = +b.dataset.ptab; render(); });
+    $$("[data-ptab]").forEach(b => b.onclick = () => { const id = b.dataset.ptab; openPrompts(id); $(`.tabs [data-ptab="${id}"]`).focus({ preventScroll: true }); });
+    $$("[data-plevel]").forEach(b => b.onclick = () => { promptLevel = b.dataset.plevel; render(); $(`.tabs [data-plevel="${promptLevel}"]`).focus({ preventScroll: true }); });
+    $$("[data-goto]").forEach(b => b.onclick = () => {
+      const t = b.dataset.goto; promptLevel = ""; openPrompts(slug(PROMPTS.find(g => g.items.some(p => p.title === t)).skill));
+      const c = $("#p-" + slug(t)); c.scrollIntoView({ block: "center" }); c.focus({ preventScroll: true });
+    });
+    $$(".fill").forEach(f => {
+      f.onfocus = () => setTimeout(() => { if (document.activeElement === f && f.textContent === f.dataset.orig) getSelection().selectAllChildren(f); }, 0);
+      f.onblur = () => { if (!f.textContent.trim()) f.textContent = f.dataset.orig; f.classList.toggle("filled", f.textContent !== f.dataset.orig); };
+      f.onpaste = e => { e.preventDefault(); document.execCommand("insertText", false, e.clipboardData.getData("text/plain")); };
+    });
     $$("[data-copy]").forEach(b => b.onclick = async () => {
-      const el = $(`[data-pt="${b.dataset.copy}"]`); let txt = "";
-      el.childNodes.forEach(n => txt += n.nodeType === 3 ? n.textContent : n.value);
-      txt = txt.replace(/^“|”$/g, "");
+      const el = b.closest(".prompt").querySelector(".ptext"); let txt = "", left = 0;
+      el.childNodes.forEach(n => {
+        if (n.nodeType === 3) { txt += n.textContent; return; }
+        const v = n.innerText.trim(), hint = (!v || v === n.dataset.orig) && isHint(n.dataset.orig);
+        if (hint) left++;
+        txt += hint ? `[${n.dataset.orig}]` : v || n.dataset.orig;
+      });
       try { await navigator.clipboard.writeText(txt); } catch (e) { const t = document.createElement("textarea"); t.value = txt; document.body.appendChild(t); t.select(); document.execCommand("copy"); t.remove(); }
-      markActive(); toast("Copied! Paste it into your AI tutor.");
+      markActive(); toast(left ? `Copied! Replace the ${left === 1 ? "part" : left + " parts"} in [brackets] before you send it.` : "Copied! Paste it into your AI tutor.");
     });
   }
 
@@ -451,6 +493,7 @@
       <h3>Privacy</h3><p>There are no accounts. Your progress, notes and recordings stay in your own browser and are never uploaded. Clearing your browser data deletes your progress, so download a backup from the Progress page.</p></div>
     <div class="card"><h3>Credits</h3><p>Short practice audio clips are excerpts from <a href="https://learningenglish.voanews.com/" target="_blank" rel="noopener">VOA Learning English</a> “Let’s Learn English” (see <a href="https://learningenglish.voanews.com/p/6861.html" target="_blank" rel="noopener">VOA content use terms</a>).</p>
       <p>Parts of this site are adapted from <a href="https://github.com/shariefabdelmonem/EnglishMap" target="_blank" rel="noopener">EnglishMap</a> by Sharief Abdelmonem and contributors, used under the <a href="LICENSE-EnglishMap.txt" target="_blank">MIT License</a>.</p>
+      <p>Prompts by ${esc(PROMPT_CREDIT)}: the AI prompts marked with this name, the 5 rules and the level guide, from the “AI Study Prompt Library”, shared with permission.</p>
       <p>Websites, apps and channels mentioned belong to their owners. This site is independent of them.</p></div></div>`;
 
   /* ---------- router ---------- */

@@ -23,7 +23,8 @@ Everything you will want to change is in **content.js**:
 | Daily tips | `TIPS` |
 | The 24 weeks, can-do lists, speaking topics | `ZONES` |
 | The 30-minute routine | `DAILY_KIT` |
-| AI prompts (words in [brackets] become fill-in boxes) | `PROMPTS` |
+| AI prompts, sorted by skill, each with a level (words in [brackets] become fill-in boxes) | `PROMPTS` |
+| The 5 rules and the “Which prompts for my level?” guide | `PROMPT_RULES`, `PROMPT_LEVELS` |
 | Websites, apps, YouTube channels | `TOOLKIT`, `VIDEO_LIBRARY` |
 | Pronunciation sounds and word pairs | `PRONUNCIATION` |
 | Shadowing clips | `CLIPS` (upload an .mp3 into `clips/` first) |
@@ -39,6 +40,8 @@ Colours live at the top of `style.css` (`--brand`, `--blue`, `--navy`, …).
 
 - Practice clips: excerpts from VOA Learning English “Let's Learn English” (https://learningenglish.voanews.com, see https://learningenglish.voanews.com/p/6861.html).
 - Parts adapted from EnglishMap by Sharief Abdelmonem and contributors, MIT License (see LICENSE-EnglishMap.txt).
+
+- Prompts by Hossam Özil, Learnology: the AI prompts marked with this name, the 5 rules and the level guide, from the “AI Study Prompt Library”, shared with permission.
 
 ## Student accounts (sign up / sign in) with Firebase
 

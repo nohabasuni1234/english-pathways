@@ -188,46 +188,219 @@ const PRONUNCIATION = [
 ];
 
 /* ---------- AI PROMPTS ----------
-   Words in [square brackets] become boxes the learner can fill in. */
+   Prompts are sorted by skill. Each prompt has:
+     title: its name
+     level: who it is for. Write "All levels", "A2 to B2", or "A2+" (A2 and above).
+            Levels you can use: A1, A2, B1, B1+, B2, C1. The level filter reads this.
+     text:  the prompt. Words in [square brackets] become boxes the learner can fill in.
+   You can also add (or leave out):
+     by:    who wrote it      use: when to use it      after: what to do afterwards
+   Long prompts sit between `backticks`, so they can have several lines and "quotes". */
 const PROMPTS = [
-  { group: "Grammar & Vocabulary", items: [
-    ["Fix My Grammar & Teach Me", "You are my English tutor. I will send sentences. Correct any mistakes, then explain each fix in one simple line. Keep my meaning and my voice. First sentence: [paste your sentence]."],
-    ["Make My Sentence Sound Natural", "Rewrite this to sound like a natural English speaker, then show exactly what you changed and why. Give one neutral version and one casual version. My sentence: [paste]."],
-    ["Daily Grammar Drill at My Level", "I am a [B1] learner. Give me 5 short exercises on [the present perfect]. Ask one at a time, wait for my answer, correct me, then explain."],
-    ["Build Vocabulary I Will Use", "Give me 8 useful [B2]-level words about [work and careers]. For each: the word, a simple meaning, one natural example, and one collocation. Then quiz me on 3."],
-    ["Learn One Word Deeply", "Teach me the word [reluctant] the way a native uses it. Show 3 examples, 2 collocations, the opposite, and one common learner mistake. Then ask me to use it in my own sentence."]
+  { skill: "Set-up", items: [
+    { title: "Set-up prompt", level: "All levels", by: "Hossam Özil, Learnology",
+      use: "Paste this at the start of any chat. It turns AI into a tutor that helps you think instead of giving you the answers.",
+      text: `You are my English tutor. My level is [beginner / elementary / pre-intermediate / intermediate] (CEFR [A1 / A2 / B1 / B1+]).
+I work as [your job, e.g. HR specialist / quality officer / accountant].
+Rules for helping me:
+- Use simple English that matches my level.
+- Don't give me the answer first. Give me a hint or a question so I can try.
+- If I'm still wrong after one try, show me the correct form and explain it in one short sentence.
+- Keep every reply short.
+Say "Ready" when you understand.` }
   ]},
-  { group: "Fluency & Speaking", items: [
-    ["Roleplay a Real Situation", "Let’s roleplay. You are a [barista in a busy café] and I am a customer. Speak naturally. Afterward, list 3 phrases I could have said more naturally, and 1 grammar fix."],
-    ["Be My Speaking Coach", "Ask me one open question about [my weekend]. I will answer. Then give feedback in this order: what was good, one grammar fix, one more natural phrasing, and a follow-up question."],
-    ["Push Me One Level Up", "I am a [B2] learner aiming for C1. Discuss [technology and privacy] with me using natural C1 vocabulary. When I use a simple word, suggest a stronger one."],
-    ["Fluency Warm-Up: Think Fast", "Give me a random everyday topic. I have 60 seconds to speak (I’ll type what I said). Tell me if I hesitated, repeated words, or could connect ideas better."],
-    ["Stop Me Sounding Translated", "I sometimes translate from [Arabic] and it sounds off. I’ll send sentences I built in my head. Tell me which ones sound translated, and give the natural English version."]
+  { skill: "Speaking", items: [
+    { title: "English-speaking friend", level: "A1 to A2", by: "Hossam Özil, Learnology",
+      use: "An easy, friendly chat on a topic from your unit.",
+      text: `Be my English-speaking friend. I'm a beginner.
+Let's talk about [topic from your unit, e.g. my daily routine / my family / food].
+Ask me one easy question at a time. Use very short sentences.
+If I write "?", say your question again in simpler words.
+If I make a mistake, say my sentence again correctly, then continue the chat.` },
+    { title: "Chunk role-play", level: "A2 to B1+", by: "Hossam Özil, Learnology",
+      use: "Use voice mode if you can. Practise last session's expressions in a situation from your job.",
+      text: `Here are expressions I learned this week: [paste your list].
+Role-play a conversation. I am a [your role]. You are a [the other person, e.g. foreign client / job candidate / manager].
+The situation: [e.g. a client calls to complain about a late shipment].
+Keep your sentences short and simple. Ask me questions that give me chances to use my expressions.
+Don't correct me during the conversation.
+When I write "STOP", give me feedback:
+1. One thing I did well.
+2. Which expressions I used, and which I didn't use.
+3. My 2 most important mistakes, with the correct form.
+4. One more thing I did well.`,
+      after: "Try the role-play again and use the expressions you missed. Take your 2 mistakes to your next session." },
+    { title: "Rehearse before your session", level: "A2 to B1+", by: "Hossam Özil, Learnology",
+      use: "Prepare the speaking task from your book the night before.",
+      text: `Tomorrow in my English session I will [describe the task, e.g. talk about a change in my life for 2 minutes].
+Ask me 5 questions about this topic, one at a time. Wait for my answer each time.
+After each answer, ask me one follow-up question to help me say more.
+Don't correct me. At the end, give me 3 useful phrases I could add to my answers.`,
+      after: "Note your own mistakes, then do the task with your teacher. AI is not reliable at judging pronunciation, so get that feedback from your teacher." },
+    { title: "Roleplay a Real Situation", level: "A2 to B2",
+      text: "Let’s roleplay. You are a [barista in a busy café] and I am a customer. Speak naturally. Afterward, list 3 phrases I could have said more naturally, and 1 grammar fix." },
+    { title: "Everyday Situation Generator", level: "A2 to B2",
+      text: "Give me a random real-life situation (airport check-in, pharmacy, returning a product). You play the other person, I play me. Afterward give me 3 more natural phrases and 1 fix." },
+    { title: "Describe and Guess", level: "A2 to B2",
+      text: "I’ll describe an object, job, or place without naming it. You guess what it is, then we swap roles. Great for explaining things when you don’t know the exact word." },
+    { title: "Be My Speaking Coach", level: "A2 to C1",
+      text: "Ask me one open question about [my weekend]. I will answer. Then give feedback in this order: what was good, one grammar fix, one more natural phrasing, and a follow-up question." },
+    { title: "Fluency Warm-Up: Think Fast", level: "B1 to C1",
+      text: "Give me a random everyday topic. I have 60 seconds to speak (I’ll type what I said). Tell me if I hesitated, repeated words, or could connect ideas better." },
+    { title: "The 3-2-1 Fluency Drill", level: "B1 to C1",
+      text: "Give me one topic. I’ll speak about it for 3 minutes, then 2 minutes, then 1 minute, each time tighter and smoother. Give one short tip after each round." },
+    { title: "Stop Me Sounding Translated", level: "B1 to C1",
+      text: "I sometimes translate from [Arabic] and it sounds off. I’ll send sentences I built in my head. Tell me which ones sound translated, and give the natural English version." },
+    { title: "Job Interview Simulator", level: "B1 to C1",
+      text: "Act as an interviewer for [a customer service role]. Ask me 5 common questions, one at a time. Afterward, give feedback and stronger phrases I could have used." },
+    { title: "Debate Me Politely", level: "B2 to C1",
+      text: "Take the opposite side of my opinion on [social media]. Argue back so I must defend my view, and teach me two natural phrases for agreeing/disagreeing." },
+    { title: "Push Me One Level Up", level: "B2 to C1",
+      text: "I am a [B2] learner aiming for C1. Discuss [technology and privacy] with me using natural C1 vocabulary. When I use a simple word, suggest a stronger one." }
   ]},
-  { group: "Writing, Listening & Review", items: [
-    ["Get Feedback on My Writing", "Here is a short text I wrote. Give me: my approximate CEFR level, 3 things I did well, and 3 improvements with examples. My text: [paste]."],
-    ["Explain Fast Speech I Missed", "I heard this phrase and couldn’t understand it: [paste]. Explain what it means, why it sounds different from the spelling, and give 2 similar examples."],
-    ["Turn Mistakes Into Flashcards", "Here are 5 mistakes I made this week: [paste]. For each, give the correction, a one-line rule, and a fresh example sentence for Anki."],
-    ["Weekly Review Quiz", "Quiz me on the words and grammar I studied this week: [paste list]. Ask 8 mixed questions one at a time, score me at the end, and tell me what to review most."],
-    ["Write It the Professional Way", "I need to write [an email asking my manager for a day off]. First ask me 2 questions, then write a clear, polite version, then a more formal version."]
+  { skill: "Writing", items: [
+    { title: "Error-pattern coach", level: "All levels", by: "Hossam Özil, Learnology",
+      use: "Find your repeated mistakes without AI rewriting your text.",
+      text: `Here is a paragraph I wrote: [paste your text].
+Don't rewrite it. Find only my 2 most common types of mistake.
+For each type: give it a simple name, show me one example from my text, and give me a hint to fix it.
+Then wait. I will send you my corrected version.
+When I send it, tell me which corrections are right. For any that are still wrong, show me the correct form.`,
+      after: "Keep your first version, your corrected version and your 2 mistake types. Show them to your teacher." },
+    { title: "Fix the AI", level: "A2+", by: "Hossam Özil, Learnology",
+      use: "This time, you are the teacher.",
+      text: `Write a short text (6 to 8 sentences) about [topic from your unit] for an English learner at my level.
+Put exactly 4 grammar or vocabulary mistakes in it. Don't tell me where they are.
+When I send my answers, tell me which ones I found and which I missed.` },
+    { title: "First draft, AI review", level: "B1+", by: "Hossam Özil, Learnology",
+      use: "For work emails. You write the email. AI suggests. You decide.",
+      text: `I wrote this work email: [paste your email, with names and numbers changed].
+The reader is [e.g. a client in Germany / my manager / a candidate]. The goal is [e.g. to apologise for a delay and give a new date].
+Suggest a maximum of 3 changes. For each change, give me the reason in one short sentence.
+Don't rewrite the whole email.`,
+      after: "Accept or reject each change. Write one line for each: “I accepted / rejected this because...”" },
+    { title: "Get Feedback on My Writing", level: "A2 to C1",
+      text: "Here is a short text I wrote. Give me: my approximate CEFR level, 3 things I did well, and 3 improvements with examples. My text: [paste]." },
+    { title: "Make My Sentence Sound Natural", level: "B1 to C1",
+      text: "Rewrite this to sound like a natural English speaker, then show exactly what you changed and why. Give one neutral version and one casual version. My sentence: [paste]." },
+    { title: "The Redraft Loop", level: "B1 to C1",
+      text: "Here is my paragraph. Don’t rewrite it for me. Point out 3 things I could improve, then let me try again. Repeat until it’s strong. My paragraph: [paste]." },
+    { title: "Write It the Professional Way", level: "B1 to C1",
+      text: "I need to write [an email asking my manager for a day off]. First ask me 2 questions, then write a clear, polite version, then a more formal version." },
+    { title: "Email in the Right Tone", level: "B1 to C1",
+      text: "Help me write [an email to a client who is unhappy]. Ask me 2 questions first, then give a polite version and a more formal version, and explain the difference." },
+    { title: "Essay Structure Coach", level: "B2 to C1",
+      text: "I’m writing a [B2] opinion essay on [remote work]. Give me a clear 4-paragraph structure, useful linking phrases, and 5 strong words. Don’t write the essay for me." },
+    { title: "Sound Human, Not Robotic", level: "B2 to C1",
+      text: "Rewrite this to sound warm and natural, not stiff. Then tell me the 3 habits that made mine sound stiff, so I can avoid them next time. [paste]." }
   ]},
-  { group: "More Speaking Practice", items: [
-    ["Everyday Situation Generator", "Give me a random real-life situation (airport check-in, pharmacy, returning a product). You play the other person, I play me. Afterward give me 3 more natural phrases and 1 fix."],
-    ["The 3-2-1 Fluency Drill", "Give me one topic. I’ll speak about it for 3 minutes, then 2 minutes, then 1 minute, each time tighter and smoother. Give one short tip after each round."],
-    ["Debate Me Politely", "Take the opposite side of my opinion on [social media]. Argue back so I must defend my view, and teach me two natural phrases for agreeing/disagreeing."],
-    ["Describe and Guess", "I’ll describe an object, job, or place without naming it. You guess what it is, then we swap roles. Great for explaining things when you don’t know the exact word."],
-    ["Job Interview Simulator", "Act as an interviewer for [a customer service role]. Ask me 5 common questions, one at a time. Afterward, give feedback and stronger phrases I could have used."],
-    ["Tell Me a Story, Then Quiz Me", "Tell me a short, simple story at my [B1] level. Ask me 5 questions about it, then let me retell it in my own words. Correct my retelling gently."]
+  { skill: "Vocabulary & chunks", items: [
+    { title: "My sentence first", level: "All levels", by: "Hossam Özil, Learnology",
+      use: "Make new words yours before you add them to your flashcards.",
+      text: `Here are my sentences with new words from my lesson:
+1. [your sentence with word 1]
+2. [your sentence with word 2]
+3. [your sentence with word 3]
+For each sentence: tell me if I used the word correctly and naturally. If not, give me a hint first.
+Then give me one more example sentence for each word, about [your job or daily life].`,
+      after: "Check one collocation in the Cambridge Dictionary (dictionary.cambridge.org) before you make the flashcard." },
+    { title: "Retrieval quiz", level: "All levels", by: "Hossam Özil, Learnology",
+      use: "Remembering is better than re-reading. Let AI test you.",
+      text: `Here is my vocabulary and chunk list from this unit: [paste the list].
+Quiz me. Ask one question at a time. Mix these types: give me a definition and I say the word, give me a sentence with a gap, ask me to make my own sentence.
+Wait for my answer each time. Tell me if I'm right. If I'm wrong, give me a hint before the answer.
+At the end, list the words I got wrong.`,
+      after: "Study the words you got wrong, then run the quiz again in 2 days." },
+    { title: "Which word goes with it?", level: "A2+", by: "Hossam Özil, Learnology",
+      text: `I want to use the word [word]. Give me 5 common words that go with it (collocations), for example "make a decision", not "do a decision".
+For each one, give one short example sentence.
+Then give me a gap-fill with 5 sentences so I can practise them. Don't show the answers until I reply.` },
+    { title: "Build Vocabulary I Will Use", level: "B1 to C1",
+      text: "Give me 8 useful [B2]-level words about [work and careers]. For each: the word, a simple meaning, one natural example, and one collocation. Then quiz me on 3." },
+    { title: "Learn One Word Deeply", level: "B1 to C1",
+      text: "Teach me the word [reluctant] the way a native uses it. Show 3 examples, 2 collocations, the opposite, and one common learner mistake. Then ask me to use it in my own sentence." },
+    { title: "Upgrade My Basic Words", level: "B2 to C1",
+      text: "Here is my text. Find every basic word and suggest a stronger, natural one that keeps my meaning. Mark each change so I can learn the upgrade. [paste]." }
   ]},
-  { group: "Writing Mastery", items: [
-    ["The Redraft Loop", "Here is my paragraph. Don’t rewrite it for me. Point out 3 things I could improve, then let me try again. Repeat until it’s strong. My paragraph: [paste]."],
-    ["Email in the Right Tone", "Help me write [an email to a client who is unhappy]. Ask me 2 questions first, then give a polite version and a more formal version, and explain the difference."],
-    ["Essay Structure Coach", "I’m writing a [B2] opinion essay on [remote work]. Give me a clear 4-paragraph structure, useful linking phrases, and 5 strong words. Don’t write the essay for me."],
-    ["Upgrade My Basic Words", "Here is my text. Find every basic word and suggest a stronger, natural one that keeps my meaning. Mark each change so I can learn the upgrade. [paste]."],
-    ["Name My Grammar Mistakes", "Correct this text, and for each fix, name the grammar point in two or three words (e.g. article, verb tense, preposition) so I know exactly what to study."],
-    ["Sound Human, Not Robotic", "Rewrite this to sound warm and natural, not stiff. Then tell me the 3 habits that made mine sound stiff, so I can avoid them next time. [paste]."]
+  { skill: "Grammar", items: [
+    { title: "Discover the rule", level: "A2+", by: "Hossam Özil, Learnology",
+      use: "Work out the rule yourself, with AI asking the questions.",
+      text: `I'm learning [grammar point, e.g. present perfect vs past simple].
+Don't explain the rule yet. Show me 4 example sentences, then ask me questions that help me find the rule myself.
+Ask one question at a time. When I have the rule, check it and correct anything I got wrong.
+Then give me 5 practice sentences. Don't show the answers until I reply.` },
+    { title: "Check the checker", level: "A2+", by: "Hossam Özil, Learnology",
+      use: "AI can explain grammar wrongly. Compare it with your coursebook.",
+      text: "Explain [grammar point] in simple English with 3 examples.",
+      after: `Open the grammar box in your coursebook and complete two lines:
+The AI said ... and my book says the same: ...
+The AI said ... but my book says ...
+If they disagree, ask your teacher.` },
+    { title: "Daily Grammar Drill at My Level", level: "A2 to C1",
+      text: "I am a [B1] learner. Give me 5 short exercises on [the present perfect]. Ask one at a time, wait for my answer, correct me, then explain." },
+    { title: "Fix My Grammar & Teach Me", level: "A2 to C1",
+      text: "You are my English tutor. I will send sentences. Correct any mistakes, then explain each fix in one simple line. Keep my meaning and my voice. First sentence: [paste your sentence]." },
+    { title: "Name My Grammar Mistakes", level: "B1 to C1",
+      text: "Correct this text, and for each fix, name the grammar point in two or three words (e.g. article, verb tense, preposition) so I know exactly what to study." }
+  ]},
+  { skill: "Reading & listening", items: [
+    { title: "Listening dialogue", level: "A1 to B1", by: "Hossam Özil, Learnology",
+      use: "Use voice mode so the AI reads it aloud.",
+      text: `Write a short dialogue (8 to 10 lines) at my level that uses these expressions: [paste 4 to 5 chunks from your lesson].
+The situation is [e.g. ordering food / a job interview / a phone call with a supplier].
+Read it to me. Don't show the text yet.
+Then ask me 3 questions about it. After I answer, show me the text.` },
+    { title: "Questions after reading", level: "A2+", by: "Hossam Özil, Learnology",
+      text: `I read this text: [paste a short text from your book or an article].
+Ask me 5 questions about the main ideas, one at a time. Don't ask about small details.
+Then ask me 1 question about my own opinion.
+Tell me if my answers are right, and correct my English in my last answer only.` },
+    { title: "Verify the source", level: "B1+", by: "Hossam Özil, Learnology",
+      use: "AI can invent links and facts. Find real articles and check them yourself.",
+      text: `Find 2 real, recent English articles about [topic from your job or interests] that are easy enough for an intermediate learner.
+Give me the title, the website, and the direct link for each.
+Give me a 2-sentence summary of each article.`,
+      after: "Open both links. Did the link work? Was the AI summary correct? Then write your own 3-sentence summary of one article. Don't copy the AI." },
+    { title: "Tell Me a Story, Then Quiz Me", level: "A2 to B2",
+      text: "Tell me a short, simple story at my [B1] level. Ask me 5 questions about it, then let me retell it in my own words. Correct my retelling gently." },
+    { title: "Explain Fast Speech I Missed", level: "B1 to C1",
+      text: "I heard this phrase and couldn’t understand it: [paste]. Explain what it means, why it sounds different from the spelling, and give 2 similar examples." }
+  ]},
+  { skill: "Review", items: [
+    { title: "Unit self-test", level: "All levels", by: "Hossam Özil, Learnology",
+      use: "Test what you can do with the language, not what happened in the story.",
+      text: `This unit taught me: [paste the unit goals or "I can..." statements, plus the key vocabulary, chunks and grammar].
+Make a 10-question test about using this language, not about the reading text.
+Mix: 3 vocabulary, 3 chunks, 2 grammar gap-fills, 2 "write your own sentence" questions.
+Ask one question at a time. At the end, tell me which unit goal I need to practise more.` },
+    { title: "Prepare for your next session", level: "All levels", by: "Hossam Özil, Learnology",
+      text: `This week I practised [what you did]. My biggest problem was [e.g. using past tense when I speak].
+Help me write 2 clear questions to ask my teacher about this problem.
+Use simple English. Don't answer the questions yourself.` },
+    { title: "Weekly Review Quiz", level: "A2 to C1",
+      text: "Quiz me on the words and grammar I studied this week: [paste list]. Ask 8 mixed questions one at a time, score me at the end, and tell me what to review most." },
+    { title: "Turn Mistakes Into Flashcards", level: "A2 to C1",
+      text: "Here are 5 mistakes I made this week: [paste]. For each, give the correction, a one-line rule, and a fresh example sentence for Anki." }
   ]}
 ];
+
+/* The 5 rules, shown under Set-up on the AI Prompts page */
+const PROMPT_RULES = [
+  ["You first, AI second.", "Write or speak before you ask AI. AI never writes your first draft."],
+  ["AI points, you fix.", "Ask AI to show you the problem. You correct it yourself."],
+  ["Check before you trust.", "Fluent English is not always correct English. Check words in a dictionary and facts in a real source."],
+  ["Say it.", "Tell your teacher which AI you used and what you asked."],
+  ["Keep it private.", "Don’t paste your full name, phone number, ID, or real work documents. Change names and numbers in work examples."]
+];
+
+/* "Which prompts for my level?" Use the exact prompt titles from PROMPTS so they become links. */
+const PROMPT_LEVELS = [
+  { level: "A1 to early A2", start: ["Set-up prompt", "English-speaking friend", "My sentence first"], later: ["Retrieval quiz", "Listening dialogue"] },
+  { level: "A2", start: ["Set-up prompt", "Error-pattern coach", "Retrieval quiz"], later: ["Chunk role-play", "Rehearse before your session", "Fix the AI", "Check the checker", "Questions after reading"] },
+  { level: "B1", start: ["Set-up prompt", "Chunk role-play", "Error-pattern coach"], later: ["Rehearse before your session", "Which word goes with it?", "Discover the rule", "Unit self-test"] },
+  { level: "B1+ and work English", start: ["Set-up prompt", "Chunk role-play", "First draft, AI review"], later: ["Verify the source", "and all the rest"] }
+];
+const PROMPT_CREDIT = "Hossam Özil, Learnology"; // wrote the 5 rules, the level table and the prompts marked with that name
 
 /* ---------- FREE TOOLKIT ---------- */
 const TOOLKIT = [
