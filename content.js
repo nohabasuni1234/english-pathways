@@ -12,6 +12,7 @@
 const SITE = {
   name: "English Pathways",
   teacher: "Noha Basyouni",
+  planBy: "Hamsa Abbas", // who wrote the 24-week study plan (leave "" to hide the credit)
   tagline: "Learn smarter. Practise purposefully. Perform confidently.",
   heroTitle: "From confident B1 to natural C1",
   heroText: "A complete 24-week self-study path with daily routines, shadowing, AI prompts and free tools. Twenty focused minutes a day is all it takes to start.",

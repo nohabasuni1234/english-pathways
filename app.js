@@ -168,6 +168,7 @@
     const cw = currentWeek();
     return `<div class="eyebrow">The plan, week by week</div><h1>Your 24-week journey</h1>
     <p class="muted">Each week is a stop on your path. Tick your study days, reach the milestone, and the next stop becomes “You are here”. ${S.startZone ? "" : `<a href="#/start">Find your starting point first →</a>`}</p>
+    ${SITE.planBy ? `<p class="small"><b>Study plan by ${esc(SITE.planBy)}</b></p>` : ""}
     <div class="card" style="margin:14px 0"><div class="row between"><b>${weeksDone()} of 24 weeks complete</b><span class="muted small">${streak()} day streak 🔥</span></div><div class="bar-track" style="margin-top:10px"><div class="bar-fill" style="width:${weeksDone() / 24 * 100}%"></div></div></div>
     ${ZONES.map(z => `
       <div class="zoneHead">${zonePill(z.id)}<h2 style="margin:0">${esc(z.title)}</h2>${zoneDone(z.id) ? `<a class="btn" href="#/cert/${z.id}">🎓 Get your certificate</a>` : ""}</div>
@@ -489,9 +490,9 @@
   function bindCert() { const c = $("#cName"); if (c) c.oninput = () => { S.name = c.value.trim(); save(); $("#cWho").textContent = S.name || "Your Name"; }; }
 
   pages.about = () => `<h1>About ${esc(SITE.name)}</h1>
-    <div class="grid g2"><div class="card"><h3>About this site</h3><p>${esc(SITE.name)} is a free self-study path from confident intermediate (B1) to natural advanced (C1) English, prepared by <b>${esc(SITE.teacher)}</b>. It follows the English Pathways B1–C1 Study Plan: 24 weeks, three zones, and a daily 30-minute routine.</p>${SITE.contact ? `<p>${esc(SITE.contact)}</p>` : ""}
+    <div class="grid g2"><div class="card"><h3>About this site</h3><p>${esc(SITE.name)} is a free self-study path from confident intermediate (B1) to natural advanced (C1) English, prepared by <b>${esc(SITE.teacher)}</b>. It follows the English Pathways B1–C1 Study Plan${SITE.planBy ? ` by <b>${esc(SITE.planBy)}</b>` : ""}: 24 weeks, three zones, and a daily 30-minute routine.</p>${SITE.contact ? `<p>${esc(SITE.contact)}</p>` : ""}
       <h3>Privacy</h3><p>There are no accounts. Your progress, notes and recordings stay in your own browser and are never uploaded. Clearing your browser data deletes your progress, so download a backup from the Progress page.</p></div>
-    <div class="card"><h3>Credits</h3><p>Short practice audio clips are excerpts from <a href="https://learningenglish.voanews.com/" target="_blank" rel="noopener">VOA Learning English</a> “Let’s Learn English” (see <a href="https://learningenglish.voanews.com/p/6861.html" target="_blank" rel="noopener">VOA content use terms</a>).</p>
+    <div class="card"><h3>Credits</h3>${SITE.planBy ? `<p>Study plan by ${esc(SITE.planBy)}.</p>` : ""}<p>Short practice audio clips are excerpts from <a href="https://learningenglish.voanews.com/" target="_blank" rel="noopener">VOA Learning English</a> “Let’s Learn English” (see <a href="https://learningenglish.voanews.com/p/6861.html" target="_blank" rel="noopener">VOA content use terms</a>).</p>
       <p>Parts of this site are adapted from <a href="https://github.com/shariefabdelmonem/EnglishMap" target="_blank" rel="noopener">EnglishMap</a> by Sharief Abdelmonem and contributors, used under the <a href="LICENSE-EnglishMap.txt" target="_blank">MIT License</a>.</p>
       <p>Prompts by ${esc(PROMPT_CREDIT)}: the AI prompts marked with this name, the 5 rules and the level guide, from the “AI Study Prompt Library”, shared with permission.</p>
       <p>Websites, apps and channels mentioned belong to their owners. This site is independent of them.</p></div></div>`;

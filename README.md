@@ -1,6 +1,6 @@
 # English Pathways by Noha Basyouni
 
-A free B1 → C1 English self-study website based on the *English Pathways B1–C1 Study Plan*.
+A free B1 → C1 English self-study website based on the *English Pathways B1–C1 Study Plan* by Hamsa Abbas.
 It is a plain static site (no build step, no accounts). Learners' progress is saved in their own browser.
 
 ## Put it online with GitHub Pages (one time, about 5 minutes)
@@ -18,7 +18,7 @@ Everything you will want to change is in **content.js**:
 
 | To change… | Edit this part of content.js |
 |---|---|
-| Site name, your name, hero text | `SITE` |
+| Site name, your name, study plan credit, hero text | `SITE` |
 | This week's challenge / announcement | `TEACHER_CORNER` |
 | Daily tips | `TIPS` |
 | The 24 weeks, can-do lists, speaking topics | `ZONES` |
