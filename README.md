@@ -20,6 +20,7 @@ Everything you will want to change is in **content.js**:
 |---|---|
 | Site name, your name, study plan credit, hero text | `SITE` |
 | This week's challenge / announcement | `TEACHER_CORNER` |
+| Placement test link (EF SET) on the “Where do I start?” page | `PLACEMENT_TEST` |
 | Daily tips | `TIPS` |
 | The 24 weeks, can-do lists, speaking topics | `ZONES` |
 | The 30-minute routine | `DAILY_KIT` |

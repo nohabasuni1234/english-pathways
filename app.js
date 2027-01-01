@@ -135,6 +135,11 @@
 
   pages.start = () => `
     <div class="eyebrow">Get oriented</div><h1>Where do I start?</h1>
+    ${PLACEMENT_TEST.show ? `<div class="card" style="margin:18px 0;border:2px solid var(--brand)"><div class="eyebrow">Placement test</div><h2>${esc(PLACEMENT_TEST.title)}</h2><p>${esc(PLACEMENT_TEST.text)}</p>
+      <div class="row" style="margin-top:14px"><a class="btn primary" href="${esc(PLACEMENT_TEST.url)}" target="_blank" rel="noopener">Take the ${esc(PLACEMENT_TEST.name)} test ↗</a><span class="muted small">Opens in a new tab. Come back here with your result.</span></div>
+      <p style="margin:18px 0 8px"><b>Got your result? Choose it to start:</b></p>
+      <div class="row">${PLACEMENT_TEST.results.map(r => `<button data-result="${esc(r[1])}">${esc(r[0])} → start at ${esc(r[1])}</button>`).join("")}</div></div>
+    <h2>Or check yourself with these lists</h2>` : ""}
     <p class="muted">Read each list honestly and tick what’s true for you today. The zone where you tick most boxes, but not all, is your starting zone.</p>
     <div class="card" style="margin:18px 0"><label><b>Your name</b> <span class="muted small">(optional, used for your greeting and certificates)</span></label>
       <input type="text" id="nameIn" value="${esc(S.name)}" placeholder="e.g. Sara Ahmed" style="margin-top:8px;max-width:420px"></div>
@@ -144,6 +149,8 @@
     <div id="placeOut"></div>
     ${tipBox("Stuck between two zones? Start at the lower one for two weeks. If it feels too easy, jump up. Reviewing what you half-know is how you make it truly yours.")}`;
   function bindStart() {
+    const go = id => { S.startZone = id; save(); markActive(); toast("Your path starts at " + id + ". Let’s go!"); location.hash = "#/week/" + id + "/1"; };
+    $$("[data-result]").forEach(b => b.onclick = () => go(b.dataset.result));
     $("#nameIn").addEventListener("input", e => { S.name = e.target.value.trim(); save(); });
     $("#placeBtn").onclick = () => {
       const c = id => $$(`[data-start="${id}"]`).filter(x => x.checked).length;
@@ -158,7 +165,6 @@
       const z = zone(zid);
       $("#placeOut").innerHTML = `<div class="card" style="margin-bottom:22px;border:2px solid var(--brand)"><div class="eyebrow">Your starting zone</div><h2>${zid} · ${esc(z.name)}: ${esc(z.title)}</h2><p>${esc(z.goal)}</p>
         <div class="row"><button class="primary" id="setZone">Start ${zid} Week 1 →</button>${["B1", "B2", "C1"].filter(x => x !== zid).map(x => `<button data-alt="${x}">Start at ${x} instead</button>`).join("")}</div></div>`;
-      const go = id => { S.startZone = id; save(); markActive(); toast("Your path starts at " + id + ". Let’s go!"); location.hash = "#/week/" + id + "/1"; };
       $("#setZone").onclick = () => go(zid);
       $$("[data-alt]").forEach(b => b.onclick = () => go(b.dataset.alt));
     };

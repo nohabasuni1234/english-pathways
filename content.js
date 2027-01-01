@@ -41,6 +41,21 @@ const TEACHER_CORNER = {
   date: "December 2026"
 };
 
+/* ---------- PLACEMENT TEST (shown on the "Where do I start?" page) ----------
+   Set show:false to hide the box. */
+const PLACEMENT_TEST = {
+  show: true,
+  name: "EF SET",
+  url: "https://www.efset.org/",
+  title: "Take a free placement test",
+  text: "Not sure of your level? Take the free EF SET English test online. It gives you a level on the CEFR scale, the same A1 to C2 scale this site uses.",
+  results: [ // [test result, zone it starts: "B1", "B2" or "C1"]
+    ["B1 or lower", "B1"],
+    ["B2", "B2"],
+    ["C1 or C2", "C1"]
+  ]
+};
+
 /* ---------- TIPS FROM NOHA (one is shown each day) ---------- */
 const TIPS = [
   "Stuck between two zones? Start at the lower one for two weeks. If it feels too easy, jump up. Reviewing what you half-know is how you make it truly yours.",
