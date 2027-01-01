@@ -168,7 +168,6 @@
     const cw = currentWeek();
     return `<div class="eyebrow">The plan, week by week</div><h1>Your 24-week journey</h1>
     <p class="muted">Each week is a stop on your path. Tick your study days, reach the milestone, and the next stop becomes “You are here”. ${S.startZone ? "" : `<a href="#/start">Find your starting point first →</a>`}</p>
-    ${SITE.planBy ? `<p class="small"><b>Study plan by ${esc(SITE.planBy)}</b></p>` : ""}
     <div class="card" style="margin:14px 0"><div class="row between"><b>${weeksDone()} of 24 weeks complete</b><span class="muted small">${streak()} day streak 🔥</span></div><div class="bar-track" style="margin-top:10px"><div class="bar-fill" style="width:${weeksDone() / 24 * 100}%"></div></div></div>
     ${ZONES.map(z => `
       <div class="zoneHead">${zonePill(z.id)}<h2 style="margin:0">${esc(z.title)}</h2>${zoneDone(z.id) ? `<a class="btn" href="#/cert/${z.id}">🎓 Get your certificate</a>` : ""}</div>
